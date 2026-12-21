@@ -8,7 +8,7 @@ A 20-second 3D reel made **entirely with code**: React + Three.js (React Three F
 - 200,000 blades of grass grow in tufts.
 - At the end the **fireflies fly in and write "for you"** in the air, with little glowing hearts.
 
-Made by **[@shaik_.suhail__]((https://www.instagram.com/shaik_.suhail__?avpt=MWFkOTMycnExajVqdA==))**
+Made by **[@shaik_.suhail__](https://www.instagram.com/shaik_.suhail__?avpt=MWFkOTMycnExajVqdA==)**
 
 ## Run it (VS Code)
 You need **Node.js 18+** (https://nodejs.org).
