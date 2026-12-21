@@ -1,61 +1,121 @@
-# 🌸 Her Garden: "she loves flowers… so I coded her a garden that never wilts"
+# Bloom Valley — Interactive 3D Educational Flower Garden
 
-A 20-second 3D reel made **entirely with code**: React + Three.js (React Three Fiber).
+Explore a living 3D flower valley, discover plants, and learn the botany behind them. Bloom Valley combines a third-person exploration experience with a flower encyclopedia, study quiz, and an optional cinematic day-to-night reel.
 
-- The camera spirals down from the sky into a valley of flowers.
-- Golden hour turns into sunset, then a blue night with stars and a rising moon.
-- 950 real flowers (rose, peony, tulip, ranunculus, marigold, lotus, lavender, mogra) each turn into a **glowing night twin**.
-- 200,000 blades of grass grow in tufts.
-- At the end the **fireflies fly in and write "for you"** in the air, with little glowing hearts.
+## Features
 
-Made by **[@shaik_.suhail__](https://www.instagram.com/shaik_.suhail__)**
+- **3D exploration:** Explore the valley with a third-person character. Walk, sprint, jump, rotate the camera, and zoom.
+- **Interactive flowers:** Approach flowers to see nearby plant information, or select a flower to open its botanical study card.
+- **Flower discovery:** Track the 11 flower species represented in the garden.
+- **Flower encyclopedia:** Search and browse the garden's species, view botanical details and photographs, and open related Wikipedia pages.
+- **Study quiz:** Test your knowledge with multiple-choice questions and a running score.
+- **Cinematic reel:** Open a self-running day-to-night camera sequence with optional code-editor presentation mode.
+- **Atmosphere:** Procedural landscape, vegetation, animated creatures, wind effects, ambience, and day/night visuals.
 
-## Run it (VS Code)
-You need **Node.js 18+** (https://nodejs.org).
+## Tech stack
+
+- React 18 and Vite
+- Three.js with React Three Fiber and Drei
+- React Three Postprocessing / Postprocessing
+- GSAP for animation
+- Zustand for shared application state
+- Wikipedia REST summary API for supplementary flower images and extracts
+
+## Getting started
+
+### Requirements
+
+- Node.js **20.19+** (or a compatible newer LTS release)
+- npm
+
+### Install and run
 
 ```bash
-cd her-garden
+git clone https://github.com/shaik-creator/3D-Educational-Flower-Garden.git
+cd 3D-Educational-Flower-Garden
 npm install
 npm run dev
 ```
 
-Then open one of these in Chrome:
+Open the local URL printed by Vite (normally http://localhost:5173).
 
-| Link | What you see |
-|---|---|
-| http://localhost:5173/?reel&code | the reel exactly as posted: garden on top, code typing below |
-| http://localhost:5173/?reel | the reel full screen, no code editor |
-| http://localhost:5173/ | the interactive garden: scroll to walk, click a flower |
+### Production build
 
-The reel plays by itself and loops every 20 seconds.
-Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `http://localhost:5173/?reel&code&q=medium`.
-
-## Make it yours ✏️
-| What to change | Where |
-|---|---|
-| The words the fireflies write | `src/night/FireflyHearts.jsx`, `text = 'for you'` (try her name!) |
-| The POV text at the start | `src/night/Reel.jsx`, `ReelOverlay` |
-| Day/night timing, colours | `src/night/tod.js` (`todAt`) |
-| The camera move (spiral, orbits) | `src/night/Reel.jsx`, `camPose` |
-| The code that types under the video | `src/night/CodeEditor.jsx`, `SNIPS` |
-| The flowers | `public/night/daynight-atlas.png` (each flower: day image + night twin) |
-
-## Export it as an MP4 (optional)
-Keep `npm run dev` running, then in a second terminal:
 ```bash
-pip install playwright imageio-ffmpeg
-playwright install chromium
-python render.py
+npm run build
+npm run preview
 ```
-You get `her_garden_reel.mp4` (1080×1920, 30 fps).
 
-## Files
-- `src/night/`: the reel
-  - `Reel.jsx`: camera, timeline and titles
-  - `tod.js`: time of day
-  - `DayNightFlowers.jsx`: the day flowers and their night twins
-  - `RealGrass.jsx`: the grass
-  - `FireflyHearts.jsx`: the fireflies, hearts and "for you"
-  - `NightGrade.jsx`: the moonlight colour grade
-  - `CodeEditor.jsx`: the typing code
-- `src/world/`, `src/garden/`: the valley (terrain, sky, sprites, photo flowers)
+### Single-file build
+
+The project also includes a Vite single-file build mode:
+
+```bash
+npm run build:single
+```
+
+The generated output is written to `dist-single/`.
+
+## How to play
+
+| Action | Control |
+|---|---|
+| Walk | W / A / S / D or Arrow keys |
+| Sprint | Shift |
+| Jump | Space |
+| Rotate the camera | Drag with the mouse |
+| Free Look / Pointer Lock | Press L or use the Free Look control |
+| Exit Pointer Lock | Esc |
+| Zoom | Mouse wheel / scroll |
+| Study a flower | Click or tap a flower |
+| Open the encyclopedia | World Encyclopedia control |
+
+On touch devices, use the on-screen/touch interactions where available. Performance can vary with device and browser.
+
+## Performance options
+
+The reel and scene support quality query parameters:
+
+- `?q=low` — lower rendering resolution for less powerful devices
+- `?q=medium` — intermediate setting
+- `?q=high` — default high-quality setting
+
+Examples:
+
+- `http://localhost:5173/?q=low`
+- `http://localhost:5173/?reel`
+- `http://localhost:5173/?reel&code`
+
+The `reel` parameter opens the automated cinematic sequence. Add `code` to show the code-editor presentation below the scene.
+
+## Project structure
+
+```text
+src/
+  App.jsx                 # Canvas setup and app/reel composition
+  World.jsx                # Main 3D world composition
+  main.jsx                 # React entry point and global styles
+  audio/                   # Ambient audio
+  camera/                  # Camera director and player avatar
+  creatures/               # Bees, butterflies, and rabbits
+  data/                    # Botanical data and Wikipedia helpers
+  flowers/                 # Flower geometry and placement
+  garden/                  # Photo-based flower rendering
+  night/                   # Day/night reel, effects, grass, and code editor
+  shaders/                 # Wind shader effects
+  ui/                      # HUD, flower cards, encyclopedia, and quiz
+  world/                   # Terrain, atmosphere, and vegetation
+public/
+  garden/                  # Garden texture atlas
+  night/                   # Day/night texture atlases
+```
+
+## Notes
+
+- Wikipedia content is fetched at runtime. If the API is unavailable or a page has no suitable image, the app should still provide its locally defined botanical information.
+- The project does not require a Wikipedia API key.
+- The production build is checked automatically by the GitHub Actions workflow on pushes and pull requests to `main`.
+
+## License
+
+No explicit open-source license is currently declared in this repository. Unless a license is added, normal copyright restrictions apply to reuse and redistribution.
