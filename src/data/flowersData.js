@@ -1,245 +1,34 @@
-// Comprehensive botanical encyclopedia for students:
-// Covers all 11 species growing in the 3D garden + iconic flowers from every continent.
+import { GARDEN_SPECIES } from './species/gardenSpecies.js'
+import { WORLD_BATCH_1 } from './species/worldBatch1.js'
+import { WORLD_BATCH_2 } from './species/worldBatch2.js'
 
-export const WORLD_FLOWERS = [
-  // ==================== IN-GARDEN SPECIES (11) ====================
-  {
-    id: 'poppy',
-    inGarden: true,
-    wikiTitle: 'Papaver_rhoeas',
-    name: 'California & Corn Poppy',
-    latin: 'Papaver rhoeas / Eschscholzia californica',
-    family: 'Papaveraceae',
-    continent: 'Europe & North America',
-    region: 'Mediterranean, Europe, Western North America',
-    lifespan: 'Annual',
-    bloomSeason: 'Late Spring – Summer',
-    sunlight: 'Full Sun',
-    height: '30 – 90 cm',
-    pollinators: 'Honeybees, Bumblebees, Hoverflies',
-    colors: ['#ff4f3a', '#ff7b4a', '#ffd05b'],
-    summary: 'Delicate, paper-thin crinkled petals atop slender hairy stems. Poppies thrive in open meadows and disturbed soils.',
-    morphology: '4–6 silky, cup-shaped petals surrounding a dark central boss of numerous pollen-rich stamens; milky latex sap in stems.',
-    uses: 'Seeds are used in baking (culinary poppy seeds); petals historically used in syrups and natural dyes.',
-    symbolism: 'Remembrance, peace, restful sleep, and resilience.',
-    funFact: 'Poppy seeds can lie dormant in soil for over 80 years and still germinate when the ground is turned!',
-  },
-  {
-    id: 'rose',
-    inGarden: true,
-    wikiTitle: 'Rose',
-    name: 'Garden Rose',
-    latin: 'Rosa × hybrida',
-    family: 'Rosaceae',
-    continent: 'Asia & Europe',
-    region: 'Northern Hemisphere (originally cultivated in China & Persia)',
-    lifespan: 'Perennial Shrub',
-    bloomSeason: 'Spring – Autumn',
-    sunlight: 'Full Sun',
-    height: '60 – 180 cm',
-    pollinators: 'Bees, Beetles, Hoverflies',
-    colors: ['#ff7fa8', '#e83d5a', '#fff0f5'],
-    summary: 'One of the world’s most beloved flowering shrubs, prized for its layered spiraling petals and rich fragrance.',
-    morphology: 'Compound serrated leaves, thorny (prickled) woody stems, and multi-whorled fragrant petals arranged in Fibonacci spirals.',
-    uses: 'Rosewater, essential oil (attar of roses), perfumes, jams, and vitamin-C-rich rosehip teas.',
-    symbolism: 'Love, beauty, gratitude, and devotion.',
-    funFact: 'Fossil evidence shows roses have been growing on Earth for at least 35 million years.',
-  },
-  {
-    id: 'lavender',
-    inGarden: true,
-    wikiTitle: 'Lavandula_angustifolia',
-    name: 'French Lavender',
-    latin: 'Lavandula angustifolia',
-    family: 'Lamiaceae (Mint Family)',
-    continent: 'Europe & Africa',
-    region: 'Mediterranean Basin, Canary Islands, India',
-    lifespan: 'Perennial Subshrub',
-    bloomSeason: 'Summer',
-    sunlight: 'Full Sun',
-    height: '40 – 90 cm',
-    pollinators: 'Bumblebees, Honeybees, Butterflies',
-    colors: ['#8e6fe8', '#b39cff', '#6b4bc9'],
-    summary: 'Aromatic silvery-green foliage topped with dense purple-violet flower spikes that thrive in dry, rocky, sunny soils.',
-    morphology: 'Square stems (typical of the mint family), narrow linear leaves, and whorls of tiny tubular bilabiate flowers.',
-    uses: 'Aromatherapy, essential oils, herbal teas, soaps, and natural insect repellent.',
-    symbolism: 'Calmness, purity, serenity, and devotion.',
-    funFact: 'Lavender’s scent comes from tiny oil glands on its calyxes, which intensify in hot, dry weather to deter herbivores.',
-  },
-  {
-    id: 'daisy',
-    inGarden: true,
-    wikiTitle: 'Bellis_perennis',
-    name: 'English Daisy',
-    latin: 'Bellis perennis',
-    family: 'Asteraceae',
-    continent: 'Europe & Asia',
-    region: 'Western, Central & Northern Europe',
-    lifespan: 'Perennial',
-    bloomSeason: 'Spring – Early Autumn',
-    sunlight: 'Full Sun – Partial Shade',
-    height: '10 – 25 cm',
-    pollinators: 'Bees, Hoverflies, Small Beetles',
-    colors: ['#ffffff', '#ffe56b', '#ffd1dc'],
-    summary: 'A cheerful, low-growing meadow flower whose name comes from "day’s eye" because its petals open at dawn and close at dusk.',
-    morphology: 'Composite flower head (capitulum) made of hundreds of tiny yellow disc florets surrounded by white ray florets.',
-    uses: 'Young leaves and petals are edible in salads; traditionally used in herbal soothing balms.',
-    symbolism: 'Innocence, new beginnings, and childhood.',
-    funFact: 'What looks like a single daisy flower is actually a bouquet of hundreds of miniature flowers packed onto one disc!',
-  },
-  {
-    id: 'cosmos',
-    inGarden: true,
-    wikiTitle: 'Cosmos_bipinnatus',
-    name: 'Garden Cosmos',
-    latin: 'Cosmos bipinnatus',
-    family: 'Asteraceae',
-    continent: 'Americas',
-    region: 'Mexico & Southwestern United States',
-    lifespan: 'Annual',
-    bloomSeason: 'Summer – First Frost',
-    sunlight: 'Full Sun',
-    height: '60 – 150 cm',
-    pollinators: 'Butterflies, Bees, Birds (goldfinches eat seeds)',
-    colors: ['#ff88b8', '#d94b8a', '#ffffff'],
-    summary: 'Airy, feathery foliage and tall, slender stems crowned with saucer-shaped blooms that dance in the slightest breeze.',
-    morphology: 'Finely divided bipinnate leaves and 8 broad notched ray florets around a bright golden-yellow center.',
-    uses: 'Cut flowers, pollinator meadow gardens, and natural textile dyes.',
-    symbolism: 'Order, harmony, and peace (from Greek "kosmos", meaning balanced universe).',
-    funFact: 'Spanish priests in Mexico named it "Cosmos" because of its perfectly symmetrical, orderly petals.',
-  },
-  {
-    id: 'cornflower',
-    inGarden: true,
-    wikiTitle: 'Centaurea_cyanus',
-    name: 'Cornflower (Bachelor’s Button)',
-    latin: 'Centaurea cyanus',
-    family: 'Asteraceae',
-    continent: 'Europe',
-    region: 'Europe (traditionally grew in grain/corn fields)',
-    lifespan: 'Annual',
-    bloomSeason: 'Late Spring – Summer',
-    sunlight: 'Full Sun',
-    height: '30 – 80 cm',
-    pollinators: 'Bees, Bumblebees, Butterflies',
-    colors: ['#4a74e8', '#7ba0ff', '#2c4eb8'],
-    summary: 'Famous for its intense cobalt-blue blooms, caused by a special pigment complex called protocyanin.',
-    morphology: 'Slender branching stems with deeply toothed, funnel-shaped outer ray florets surrounding purple-blue inner florets.',
-    uses: 'Edible petals decorate teas (like Earl Grey) and salads; historically used as a natural blue watercolor pigment.',
-    symbolism: 'Hope, loyalty, and remembrance.',
-    funFact: 'The blue pigment in cornflowers is the exact same anthocyanin molecule found in red roses—only the pH and metal ions differ!',
-  },
-  {
-    id: 'tulip',
-    inGarden: true,
-    wikiTitle: 'Tulip',
-    name: 'Garden Tulip',
-    latin: 'Tulipa gesneriana',
-    family: 'Liliaceae (Lily Family)',
-    continent: 'Asia & Europe',
-    region: 'Central Asia (Tian Shan mountains), Turkey, Netherlands',
-    lifespan: 'Bulbous Perennial',
-    bloomSeason: 'Spring',
-    sunlight: 'Full Sun',
-    height: '25 – 65 cm',
-    pollinators: 'Bees, Beetles',
-    colors: ['#ff5a7a', '#ffd24a', '#ff8c42'],
-    summary: 'Cup-shaped spring blooms emerging from underground bulbs, celebrated worldwide in spring festivals.',
-    morphology: '6 tepals (3 petals + 3 petal-like sepals) forming a smooth goblet, with broad waxy basal leaves.',
-    uses: 'Ornamental horticulture and cut flowers; petals are occasionally used as edible garnishes.',
-    symbolism: 'Perfect love, spring renewal, and abundance.',
-    funFact: 'During 1630s "Tulip Mania" in the Netherlands, a single rare tulip bulb cost more than a luxury canal house!',
-  },
-  {
-    id: 'marigold',
-    inGarden: true,
-    wikiTitle: 'Tagetes_patula',
-    name: 'French & Aztec Marigold',
-    latin: 'Tagetes patula / Tagetes erecta',
-    family: 'Asteraceae',
-    continent: 'Americas',
-    region: 'Mexico & Central America',
-    lifespan: 'Annual',
-    bloomSeason: 'Summer – Autumn',
-    sunlight: 'Full Sun',
-    height: '20 – 75 cm',
-    pollinators: 'Bees, Butterflies, Hoverflies',
-    colors: ['#ffa21a', '#ff6a00', '#ffd43b'],
-    summary: 'Vibrant golden-orange pom-pom blooms with a spicy scent that naturally repels garden pests.',
-    morphology: 'Dense, ruffled layers of ray florets rich in carotenoid pigments; pinnately divided aromatic leaves.',
-    uses: 'Festivals (Diwali in India, Día de los Muertos in Mexico), companion planting to deter nematodes, and poultry feed pigment.',
-    symbolism: 'Warmth, sunlight, remembrance, and auspicious beginnings.',
-    funFact: 'Marigold roots release a natural chemical (alpha-terthienyl) that protects nearby vegetable crops from soil pests.',
-  },
-  {
-    id: 'sunflower',
-    inGarden: true,
-    wikiTitle: 'Common_sunflower',
-    name: 'Common Sunflower',
-    latin: 'Helianthus annuus',
-    family: 'Asteraceae',
-    continent: 'Americas',
-    region: 'North & Central America',
-    lifespan: 'Annual',
-    bloomSeason: 'Mid-Summer – Autumn',
-    sunlight: 'Full Sun',
-    height: '120 – 300 cm',
-    pollinators: 'Honeybees, Bumblebees, Birds',
-    colors: ['#ffd028', '#f59e0b', '#5a3a1a'],
-    summary: 'Towering golden blooms whose young flower buds track the sun from east to west each day (heliotropism).',
-    morphology: 'Thick hairy stem, large heart-shaped leaves, and a giant capitulum of up to 2,000 seed-producing disc florets.',
-    uses: 'Cooking oil, roasted seeds, birdseed, and phytoremediation (absorbing heavy metals from soil).',
-    symbolism: 'Adoration, loyalty, vitality, and optimism.',
-    funFact: 'The seeds in a sunflower head are arranged in two intersecting sets of Fibonacci spirals—usually 34 and 55 or 55 and 89!',
-  },
-  {
-    id: 'iris',
-    inGarden: true,
-    wikiTitle: 'Iris_germanica',
-    name: 'Bearded Iris',
-    latin: 'Iris germanica',
-    family: 'Iridaceae',
-    continent: 'Europe & Asia',
-    region: 'Southern Europe & Mediterranean',
-    lifespan: 'Rhizomatous Perennial',
-    bloomSeason: 'Late Spring – Early Summer',
-    sunlight: 'Full Sun',
-    height: '60 – 100 cm',
-    pollinators: 'Bumblebees, Carpenter Bees',
-    colors: ['#7a4fe0', '#b89eff', '#f2c23a'],
-    summary: 'Architectural blooms named after the Greek goddess of the rainbow, featuring upright "standards" and drooping "falls" with fuzzy golden beards.',
-    morphology: '3 upright inner petals (standards), 3 drooping outer sepals (falls) with a fuzzy nectar-guiding beard, and sword-like leaves.',
-    uses: 'Orris root (dried rhizomes) is a prized fixative in luxury perfumes; ornamental landscaping.',
-    symbolism: 'Wisdom, royalty, valor, and faith (inspiration for the Fleur-de-lis).',
-    funFact: 'Iris rhizomes must be dried for 3–5 years before their violet-like scent develops for perfumery.',
-  },
-  {
-    id: 'meadow',
-    inGarden: true,
-    wikiTitle: 'Wildflower',
-    name: 'Wild Meadow Blossom',
-    latin: 'Mixed Wildflowers',
-    family: 'Various (Asteraceae / Ranunculaceae)',
-    continent: 'Global',
-    region: 'Temperate Grasslands & Meadows Worldwide',
-    lifespan: 'Annual & Perennial',
-    bloomSeason: 'Spring – Autumn',
-    sunlight: 'Full Sun',
-    height: '15 – 50 cm',
-    pollinators: 'Native Bees, Hoverflies, Butterflies, Beetles',
-    colors: ['#ffe14a', '#ff9ec8', '#9fc4ff', '#ffffff'],
-    summary: 'A diverse tapestry of native meadow wildflowers that form the foundation of healthy pollinator ecosystems.',
-    morphology: 'Open, accessible 5-petal and composite blooms designed so short-tongued native insects can easily reach nectar.',
-    uses: 'Biodiversity conservation, soil erosion control, and meadow honey production.',
-    symbolism: 'Freedom, natural harmony, and wild beauty.',
-    funFact: 'A single square meter of native wildflower meadow can support dozens of distinct insect species!',
-  },
-]
+export const WORLD_FLOWERS = [...GARDEN_SPECIES, ...WORLD_BATCH_1, ...WORLD_BATCH_2]
 
 export const FLOWER_BY_ID = Object.fromEntries(WORLD_FLOWERS.map((f) => [f.id, f]))
 
 export function getFlowerData(id) {
   return FLOWER_BY_ID[id] || null
+}
+
+/**
+ * Recommends related species sharing the same botanical family or pollinators/continent.
+ */
+export function getRelatedFlowers(flower, limit = 4) {
+  if (!flower) return []
+  return WORLD_FLOWERS
+    .filter((f) => f.id !== flower.id)
+    .map((f) => {
+      let score = 0
+      if (f.family === flower.family) score += 4
+      if (f.continent === flower.continent) score += 2
+      if (f.care?.sunlight === flower.care?.sunlight) score += 1
+      const sharedPoll = (f.ecology?.pollinators || []).filter((p) => (flower.ecology?.pollinators || []).includes(p)).length
+      score += sharedPoll
+      return { flower: f, score }
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.flower)
 }
 
 export function getWikiUrl(flower) {
@@ -251,7 +40,7 @@ const wikiCache = new Map()
 
 /**
  * Fetches the official Wikipedia REST summary (thumbnail, original photo, extract, URL)
- * with in-memory caching so students can see real photographs of each flower.
+ * with in-memory caching so students can view real photographs of each flower.
  */
 export async function fetchWikiSummary(wikiTitle) {
   if (!wikiTitle) return null

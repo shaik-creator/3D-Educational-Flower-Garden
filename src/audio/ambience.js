@@ -1,6 +1,6 @@
 // Synthesised garden ambience (no audio files): wind, rustling leaves and distant birdsong.
 // Created only after a user gesture, as browsers require.
-let ctx = null, master = null, timers = []
+let ctx = null, master = null, rainGain = null, timers = [], targetVol = 0.9, isOn = false, isRain = false
 
 function noiseBuffer(c, seconds = 3) {
   const b = c.createBuffer(1, c.sampleRate * seconds, c.sampleRate)
@@ -47,6 +47,13 @@ function build() {
   rust.connect(hp).connect(rg).connect(master)
   lfo(ctx, 0.09, 0.025, rg.gain, 0.6)
 
+  // rain layer: soft band-passed pattering faded in when weather === 'rainy'
+  const rain = loopNoise(ctx, nb), rf = ctx.createBiquadFilter()
+  rf.type = 'bandpass'; rf.frequency.value = 1400; rf.Q.value = 0.6
+  rainGain = ctx.createGain()
+  rainGain.gain.value = isRain ? 0.24 : 0
+  rain.connect(rf).connect(rainGain).connect(master)
+
   // birds: little chirp phrases from random directions
   const chirp = () => {
     const t0 = ctx.currentTime, notes = 2 + Math.floor(Math.random() * 5), base = 2400 + Math.random() * 2200
@@ -67,11 +74,30 @@ function build() {
 }
 
 export function setAmbience(on) {
+  isOn = on
   if (on && !ctx) build()
   if (!ctx) return
   if (on) ctx.resume()
   const t = ctx.currentTime
   master.gain.cancelScheduledValues(t)
   master.gain.setValueAtTime(master.gain.value, t)
-  master.gain.linearRampToValueAtTime(on ? 0.9 : 0, t + 1.5)
+  master.gain.linearRampToValueAtTime(on ? targetVol : 0, t + 1.2)
+}
+
+export function setMasterVolume(vol) {
+  targetVol = Math.max(0, Math.min(1, Number(vol) || 0))
+  if (!ctx || !master || !isOn) return
+  const t = ctx.currentTime
+  master.gain.cancelScheduledValues(t)
+  master.gain.setValueAtTime(master.gain.value, t)
+  master.gain.linearRampToValueAtTime(targetVol, t + 0.15)
+}
+
+export function setRainAmbience(on) {
+  isRain = !!on
+  if (!ctx || !rainGain) return
+  const t = ctx.currentTime
+  rainGain.gain.cancelScheduledValues(t)
+  rainGain.gain.setValueAtTime(rainGain.gain.value, t)
+  rainGain.gain.linearRampToValueAtTime(isRain ? 0.24 : 0, t + 1.2)
 }

@@ -1,13 +1,14 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { live } from '../store'
+import { live, useValley } from '../store'
 
 /**
  * Stylized 3rd-person player character standing in the flower garden.
  * Reads live.player (x, y, z, yaw, speed, vy, grounded) updated by CameraDirector.
  */
 export default function PlayerAvatar() {
+  const cameraMode = useValley((s) => s.cameraMode)
   const root = useRef()
   const body = useRef()
   const head = useRef()
@@ -76,7 +77,7 @@ export default function PlayerAvatar() {
   })
 
   return (
-    <group ref={root}>
+    <group ref={root} visible={cameraMode !== 'first'}>
       <group ref={body}>
         {/* Legs */}
         <group ref={legL} position={[-0.1, 0.52, 0]}>

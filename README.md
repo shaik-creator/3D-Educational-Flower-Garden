@@ -1,121 +1,74 @@
-# Bloom Valley — Interactive 3D Educational Flower Garden
+# 🌸 Bloom Valley — 3D Virtual Botanical Garden & Learning Platform
 
-Explore a living 3D flower valley, discover plants, and learn the botany behind them. Bloom Valley combines a third-person exploration experience with a flower encyclopedia, study quiz, and an optional cinematic day-to-night reel.
+An interactive 3D educational botanical garden and nature learning platform built with **React, Three.js (React Three Fiber), Drei, Postprocessing, GSAP, Zustand, and Vite**.
 
-## Features
+Explore a living meadow in 3rd-person (or 1st-person, Bird's-Eye, and Free Fly), discover flowers in 3D, study **60 verified flower species**, explore interactive **Flower Anatomy** and **11-Stage Plant Life Cycles**, experiment in the **3D Gardening Lab**, and test your knowledge in the **Nature Learning Center & Study Quiz**.
 
-- **3D exploration:** Explore the valley with a third-person character. Walk, sprint, jump, rotate the camera, and zoom.
-- **Interactive flowers:** Approach flowers to see nearby plant information, or select a flower to open its botanical study card.
-- **Flower discovery:** Track the 11 flower species represented in the garden.
-- **Flower encyclopedia:** Search and browse the garden's species, view botanical details and photographs, and open related Wikipedia pages.
-- **Study quiz:** Test your knowledge with multiple-choice questions and a running score.
-- **Cinematic reel:** Open a self-running day-to-night camera sequence with optional code-editor presentation mode.
-- **Atmosphere:** Procedural landscape, vegetation, animated creatures, wind effects, ambience, and day/night visuals.
+---
 
-## Tech stack
+## Key Features
 
-- React 18 and Vite
-- Three.js with React Three Fiber and Drei
-- React Three Postprocessing / Postprocessing
-- GSAP for animation
-- Zustand for shared application state
-- Wikipedia REST summary API for supplementary flower images and extracts
+### 1. Interactive 3D Garden & Camera Modes
+- **3rd-Person, 1st-Person, Bird's-Eye & Free Fly** camera modes (`WASD` / Arrows, `Shift` to sprint, `Space` to jump, `Q`/`E` for altitude in Free Fly, `L` for Pointer Lock Free Look, scroll to zoom).
+- **Mobile Touch Support**: Virtual thumbstick joystick on touch devices + pinch-to-zoom.
+- **Walk-to-Touch & Tap-to-Inspect**: Brushing past flowers parts them with GPU wind shaders and identifies them live; tapping a flower flies the camera in for a full botanical study card.
+- **Interactive Minimap & Garden Map (`M`)**: View your position along the valley path and fast-travel between 6 botanical zones.
 
-## Getting started
+### 2. 60-Species Botanical Encyclopedia
+- **11 3D Garden Species** (`inGarden: true`) + **49 Encyclopedia Species** (`inGarden: false`), clearly distinguished so users know which species grow in the 3D scene.
+- **8-Tab Flower Profiles**: Overview (with Hindi & Telugu local names & Related Flowers), Botany, Plant Care, Ecology, Human Uses, 5 Interesting Facts, Safety & Toxicity Warnings, and Verified References (Kew POWO, RHS, World Flora Online, Wikipedia).
+- **Advanced Search, Filters, Favorites, Recently Viewed & Side-by-Side Comparison**.
 
-### Requirements
+### 3. Interactive Science Modules
+- **Flower Anatomy Explorer**: Clickable 14-part SVG cross-section (*Petals, Sepals, Stamen, Anther, Filament, Pistil, Stigma, Style, Ovary, Ovules, Receptacle, Stem, Leaves, Roots*) + 4-step Pollination & Fertilization Demo.
+- **11-Stage Plant Life Cycle**: Animated timeline from Seed to Seed Dispersal + Annual vs Biennial vs Perennial comparison.
+- **Nature & Ecosystem Learning Center**: 10 core topics (*Photosynthesis, Respiration, Pollination, Transpiration, Seed Dispersal, Food Webs, Soil & pH, Water/Carbon/Nitrogen Cycles, Adaptations, Conservation*), **8 Pollinator Profiles**, **Beginner / Intermediate / Advanced Learning Paths**, and **Daily Nature Knowledge**.
+- **Interactive Gardening Lab**: Plant flowers in the 3D meadow, water/fertilize/relocate them, simulate growth days, and watch them grow from seed to bloom.
+- **Botanical Study Assistant**: Ask questions about flower species, care, toxicity, anatomy, or ecology—works offline using the verified dataset, with optional server-side proxy support (`VITE_BOTANIST_API_URL`, never exposing API keys in frontend code).
 
-- Node.js **20.19+** (or a compatible newer LTS release)
-- npm
+### 4. Dynamic Weather, Photo Studio & Progression
+- **7 Weather & Time Modes**: Sunny, Cloudy, Rainy (with rain particles & ambient rain audio), Foggy, Snowy, Sunset, and Night.
+- **Photo Studio**: Adjust FOV (`30°–85°`), apply color filters, hide HUD (`H`), and download PNG screenshots.
+- **Personal Learning Dashboard**: Tracks XP, knowledge level, discovered species, quiz accuracy, completed lessons, and achievements in `localStorage`.
+- **20-Second Cinematic Reel Mode**: Open `?reel` or `?reel&code` for the automated day-to-night reel.
 
-### Install and run
+---
+
+## Controls
+
+| Input | Action |
+|---|---|
+| `W A S D` / Arrow Keys | Walk / Move (`Q`/`E` in Free Fly) |
+| `Shift` | Sprint |
+| `Space` | Jump (or ascend in Free Fly) |
+| Mouse Drag / `L` | Orbit camera 360° / Toggle Free Look |
+| Scroll Wheel / Pinch | Zoom camera in and out |
+| Click / Tap Flower | Inspect flower & open botanical study card |
+| `M` | Open Interactive Garden Map & Fast Travel |
+| `H` | Hide / Show HUD |
+| `Esc` | Exit focus, modal, or mouse lock |
+
+---
+
+## Setup & Verification
+
+Requires **Node.js 18+**.
 
 ```bash
-git clone https://github.com/shaik-creator/3D-Educational-Flower-Garden.git
-cd 3D-Educational-Flower-Garden
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
+Open `http://localhost:5173/` for the interactive 3D garden, or `http://localhost:5173/?reel&code` for the cinematic reel.
 
-### Production build
+Build for production:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-### Single-file build
-
-The project also includes a Vite single-file build mode:
+Validate the 60-species botanical dataset:
 
 ```bash
-npm run build:single
+node --input-type=module -e "import { WORLD_FLOWERS } from './src/data/flowersData.js'; import { validateFlowerDataset } from './src/data/validateData.js'; const r = validateFlowerDataset(WORLD_FLOWERS); console.log(r); if (!r.valid) process.exit(1);"
 ```
-
-The generated output is written to `dist-single/`.
-
-## How to play
-
-| Action | Control |
-|---|---|
-| Walk | W / A / S / D or Arrow keys |
-| Sprint | Shift |
-| Jump | Space |
-| Rotate the camera | Drag with the mouse |
-| Free Look / Pointer Lock | Press L or use the Free Look control |
-| Exit Pointer Lock | Esc |
-| Zoom | Mouse wheel / scroll |
-| Study a flower | Click or tap a flower |
-| Open the encyclopedia | World Encyclopedia control |
-
-On touch devices, use the on-screen/touch interactions where available. Performance can vary with device and browser.
-
-## Performance options
-
-The reel and scene support quality query parameters:
-
-- `?q=low` — lower rendering resolution for less powerful devices
-- `?q=medium` — intermediate setting
-- `?q=high` — default high-quality setting
-
-Examples:
-
-- `http://localhost:5173/?q=low`
-- `http://localhost:5173/?reel`
-- `http://localhost:5173/?reel&code`
-
-The `reel` parameter opens the automated cinematic sequence. Add `code` to show the code-editor presentation below the scene.
-
-## Project structure
-
-```text
-src/
-  App.jsx                 # Canvas setup and app/reel composition
-  World.jsx                # Main 3D world composition
-  main.jsx                 # React entry point and global styles
-  audio/                   # Ambient audio
-  camera/                  # Camera director and player avatar
-  creatures/               # Bees, butterflies, and rabbits
-  data/                    # Botanical data and Wikipedia helpers
-  flowers/                 # Flower geometry and placement
-  garden/                  # Photo-based flower rendering
-  night/                   # Day/night reel, effects, grass, and code editor
-  shaders/                 # Wind shader effects
-  ui/                      # HUD, flower cards, encyclopedia, and quiz
-  world/                   # Terrain, atmosphere, and vegetation
-public/
-  garden/                  # Garden texture atlas
-  night/                   # Day/night texture atlases
-```
-
-## Notes
-
-- Wikipedia content is fetched at runtime. If the API is unavailable or a page has no suitable image, the app should still provide its locally defined botanical information.
-- The project does not require a Wikipedia API key.
-- The production build is checked automatically by the GitHub Actions workflow on pushes and pull requests to `main`.
-
-## License
-
-No explicit open-source license is currently declared in this repository. Unless a license is added, normal copyright restrictions apply to reuse and redistribution.

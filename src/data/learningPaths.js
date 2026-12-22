@@ -1,0 +1,133 @@
+// Structured Learning Paths: Beginner, Intermediate, and Advanced courses.
+
+export const LEARNING_PATHS = [
+  {
+    id: 'beginner',
+    level: 'Beginner',
+    title: 'Foundations of Flowers & Gardens',
+    description: 'Start your botanical journey by learning flower parts, common species, basic plant care, and pollination.',
+    lessons: [
+      {
+        id: 'beg_1',
+        title: 'Introduction to Flowering Plants (Angiosperms)',
+        summary: 'Over 80% of all green plants on Earth are flowering plants—producing seeds enclosed inside fruits or pods.',
+        takeaway: 'Look around the 3D garden: every rose, poppy, tulip, and sunflower is an angiosperm.',
+        actionPanel: 'encyclopedia',
+      },
+      {
+        id: 'beg_2',
+        title: 'Basic Flower Parts: Petals, Sepals, Stamens & Pistil',
+        summary: 'Petals attract pollinators, sepals protect the bud, stamens make pollen, and the pistil holds ovules that become seeds.',
+        takeaway: 'Open the Interactive Anatomy Explorer and tap each of the 4 main floral whorls.',
+        actionPanel: 'anatomy',
+      },
+      {
+        id: 'beg_3',
+        title: 'Common Flower Identification in 3D',
+        summary: 'Notice leaf shapes and petal counts: Poppies have 4 crinkled petals, Irises have 3 upright + 3 bearded falls, Daisies are composite heads.',
+        takeaway: 'Walk through the 3D garden to discover at least 5 living flower species.',
+        actionPanel: null,
+      },
+      {
+        id: 'beg_4',
+        title: 'Basic Plant Care: Sun, Water & Soil',
+        summary: 'Lavender and Bougainvillea love dry sun; Hydrangeas love moist shade; Orchids grow in chunky bark, not dirt!',
+        takeaway: 'Always match a flower’s sunlight and drainage to its native habitat.',
+        actionPanel: 'encyclopedia',
+      },
+      {
+        id: 'beg_5',
+        title: 'Introduction to Pollination',
+        summary: 'Pollen travels from anther to stigma with help from bees, butterflies, moths, birds, and wind.',
+        takeaway: 'Explore the 4-step Pollination Demo inside the Anatomy Explorer.',
+        actionPanel: 'anatomy',
+      },
+    ],
+  },
+  {
+    id: 'intermediate',
+    level: 'Intermediate',
+    title: 'Botanical Classification, Life Cycles & Ecology',
+    description: 'Master plant families, reproductive cycles, soil chemistry, and pollinator partnerships.',
+    lessons: [
+      {
+        id: 'int_1',
+        title: 'Plant Classification & Botanical Families',
+        summary: 'Related plants share floral clues: Asteraceae (composite discs), Fabaceae (pea flowers + pods), Lamiaceae (square stems).',
+        takeaway: 'Use the Encyclopedia Family Filter to compare 3 species in Asteraceae or Fabaceae.',
+        actionPanel: 'encyclopedia',
+      },
+      {
+        id: 'int_2',
+        title: 'Flower Reproduction & Double Fertilization',
+        summary: 'After pollination, a pollen tube grows down the style into the ovary to fertilize ovules into seeds.',
+        takeaway: 'Trace Stages 7–10 in the Plant Life Cycle Explorer.',
+        actionPanel: 'lifecycle',
+      },
+      {
+        id: 'int_3',
+        title: 'Annual, Biennial & Perennial Life Cycles',
+        summary: 'Annuals finish in 1 year (Cosmos), biennials in 2 (Foxglove), and perennials live for decades (Peony, Rose).',
+        takeaway: 'Compare all three life strategies in the Life Cycle module.',
+        actionPanel: 'lifecycle',
+      },
+      {
+        id: 'int_4',
+        title: 'Soil pH, Nutrients & Symbiosis',
+        summary: 'Soil pH alters Hydrangea colors from pink to blue; legumes partner with Rhizobium bacteria to fix nitrogen.',
+        takeaway: 'Read "Soil, pH & Plant Nutrients" in the Nature Learning Center.',
+        actionPanel: 'learning',
+      },
+      {
+        id: 'int_5',
+        title: 'Pollinator Co-Evolution & Floral Tricks',
+        summary: 'Frangipani and Oleander deceive moths with scent and zero nectar; Rangoon Creeper changes color over 3 days!',
+        takeaway: 'Explore all 8 pollinators in the Pollinator Discovery tab.',
+        actionPanel: 'learning',
+      },
+    ],
+  },
+  {
+    id: 'advanced',
+    level: 'Advanced',
+    title: 'Taxonomy, Physiology, Adaptations & Conservation',
+    description: 'Explore advanced plant science, evolutionary adaptations, biochemistry, and global conservation.',
+    lessons: [
+      {
+        id: 'adv_1',
+        title: 'Binomial Nomenclature & Plant Taxonomy',
+        summary: 'Carl Linnaeus’s Genus + species system prevents confusion—essential when toxic look-alikes share common names (e.g., Jasminum vs Cestrum).',
+        takeaway: 'Verify scientific names and families across Encyclopedia profiles.',
+        actionPanel: 'encyclopedia',
+      },
+      {
+        id: 'adv_2',
+        title: 'Plant Physiology: Photosynthesis, Respiration & Transpiration',
+        summary: 'Chloroplasts capture solar energy, mitochondria fuel growth 24/7, and stomata drive transpirational pull.',
+        takeaway: 'Complete the Plant Biology topics in the Nature Learning Center.',
+        actionPanel: 'learning',
+      },
+      {
+        id: 'adv_3',
+        title: 'Biochemical & Structural Adaptations',
+        summary: 'From Edelweiss UV-absorbing nanofibers and Lotus superhydrophobicity to Periwinkle vinca alkaloids and Foxglove cardiac glycosides.',
+        takeaway: 'Study Safety & Botany tabs on Foxglove, Periwinkle, and Sacred Lotus.',
+        actionPanel: 'encyclopedia',
+      },
+      {
+        id: 'adv_4',
+        title: 'Biogeochemical Cycles & Ecosystem Services',
+        summary: 'Plants anchor the carbon, water, and nitrogen cycles while phytoremediators like Sunflower and Canna clean soils and water.',
+        takeaway: 'Complete the Water, Carbon & Nitrogen Cycles topic.',
+        actionPanel: 'learning',
+      },
+      {
+        id: 'adv_5',
+        title: 'Conservation Biology & Invasive Species',
+        summary: 'Climate phenological mismatch, wild habitat loss (e.g. Madagascar Periwinkle, English Bluebells), and invasive spread (Paulownia, Cestrum).',
+        takeaway: 'Complete the Conservation & Ecosystems topic and test yourself in the Quiz.',
+        actionPanel: 'learning',
+      },
+    ],
+  },
+]

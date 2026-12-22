@@ -55,6 +55,7 @@ export default function CameraDirector() {
       lastTouchType: null,
       hasMoved: false,
       keys: new Set(),
+      freePos: new THREE.Vector3(start.x, sy + 4, start.z + 6),
       pos: new THREE.Vector3(start.x, sy + 5, start.z + 14),
       look: new THREE.Vector3(start.x, sy + 1, start.z),
       focusPos: new THREE.Vector3(),
@@ -97,8 +98,12 @@ export default function CameraDirector() {
     if (s.lastTouchType === type && useValley.getState().touched?.type === type) return
     s.lastTouchType = type
     const st = useValley.getState()
-    const discovered = st.discovered.includes(type) ? st.discovered : [...st.discovered, type]
+    const isNew = !st.discovered.includes(type)
+    const discovered = isNew ? [...st.discovered, type] : st.discovered
     st.set({ touched: { type, name: sp.name, latin: sp.latin }, discovered })
+    if (isNew && st.discoveryNotifications) {
+      st.addToast(`Discovered: ${sp.name}`, `${sp.latin} · ${discovered.length} / 11 species`, 'success')
+    }
   }
 
   // Intro glide into 3rd-person view
@@ -149,7 +154,10 @@ export default function CameraDirector() {
       e.preventDefault()
       skipIntro()
       leaveFocus()
-      s.distT = THREE.MathUtils.clamp(s.distT + e.deltaY * 0.004, 2.0, 14.0)
+      const mode = useValley.getState().cameraMode
+      const maxD = mode === 'birdseye' ? 42 : 14
+      const minD = mode === 'birdseye' ? 10 : 2.0
+      s.distT = THREE.MathUtils.clamp(s.distT + e.deltaY * (mode === 'birdseye' ? 0.012 : 0.004), minD, maxD)
     }
 
     const pointerToRay = (e) => {
@@ -200,8 +208,9 @@ export default function CameraDirector() {
       if (document.pointerLockElement === el) {
         skipIntro()
         markMoved()
-        s.yawT -= e.movementX * 0.0032
-        s.pitchT = THREE.MathUtils.clamp(s.pitchT + e.movementY * 0.0028, -0.1, 1.15)
+        const sens = useValley.getState().cameraSensitivity || 1
+        s.yawT -= e.movementX * 0.0032 * sens
+        s.pitchT = THREE.MathUtils.clamp(s.pitchT + e.movementY * 0.0028 * sens, -0.1, 1.15)
         return
       }
       if (s.drag) {
@@ -212,8 +221,9 @@ export default function CameraDirector() {
           skipIntro()
           markMoved()
         }
-        s.yawT = s.drag.yaw - dx * 0.0055
-        s.pitchT = THREE.MathUtils.clamp(s.drag.pitch + dy * 0.0045, -0.1, 1.15)
+        const sens = useValley.getState().cameraSensitivity || 1
+        s.yawT = s.drag.yaw - dx * 0.0055 * sens
+        s.pitchT = THREE.MathUtils.clamp(s.drag.pitch + dy * 0.0045 * sens, -0.1, 1.15)
         el.style.cursor = 'grabbing'
         return
       }
@@ -255,18 +265,27 @@ export default function CameraDirector() {
     }
 
     const onKeyDown = (e) => {
-      if (useValley.getState().encyclopediaOpen) {
-        if (e.code === 'Escape') useValley.getState().set({ encyclopediaOpen: false })
+      const st = useValley.getState()
+      if (st.activePanel) {
+        if (e.code === 'Escape') st.closePanels()
         return
       }
       const code = e.code
       if (code === 'Escape') leaveFocus()
+      if (code === 'KeyH') {
+        st.set({ hudHidden: !st.hudHidden })
+        return
+      }
+      if (code === 'KeyM') {
+        st.openPanel(st.activePanel === 'map' ? null : 'map')
+        return
+      }
       if (code === 'KeyL') {
         if (document.pointerLockElement === el) document.exitPointerLock?.()
         else el.requestPointerLock?.()
         return
       }
-      if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)) {
+      if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)) {
         if (code === 'Space' || code.startsWith('Arrow')) e.preventDefault()
         s.keys.add(code)
         skipIntro()
@@ -327,22 +346,76 @@ export default function CameraDirector() {
     const dt = Math.min(dtRaw, 0.05)
     const t = live.time
     const pl = live.player
+    const st = useValley.getState()
+    const mode = st.cameraMode
+
+    // Live FOV update for Photo Studio / settings
+    if (Math.abs(camera.fov - st.fov) > 0.1) {
+      camera.fov = st.fov
+      camera.updateProjectionMatrix()
+    }
+
+    // Fast-travel teleport from Garden Map
+    if (live.teleport) {
+      pl.x = live.teleport.x
+      pl.z = live.teleport.z
+      pl.y = heightAt(pl.x, pl.z)
+      pl.vy = 0
+      pl.grounded = true
+      s.freePos.set(pl.x, pl.y + 3.5, pl.z + 4)
+      live.teleport = null
+      skipIntro()
+    }
 
     // Smooth camera orbit & zoom
+    const targetDist = mode === 'birdseye' ? Math.max(16, s.distT) : s.distT
+    const targetPitch = mode === 'birdseye' ? Math.max(0.85, s.pitchT) : s.pitchT
     s.yaw = damp(s.yaw, s.yawT, 12, dt)
-    s.pitch = damp(s.pitch, s.pitchT, 12, dt)
-    s.dist = damp(s.dist, s.distT, 10, dt)
+    s.pitch = damp(s.pitch, targetPitch, 12, dt)
+    s.dist = damp(s.dist, targetDist, 10, dt)
 
-    // Character movement relative to camera yaw
-    let moveF = 0
-    let moveR = 0
+    // Character movement relative to camera yaw (keyboard + mobile virtual joystick)
+    let moveF = live.joystick.y || 0
+    let moveR = live.joystick.x || 0
     if (s.keys.has('KeyW') || s.keys.has('ArrowUp')) moveF += 1
     if (s.keys.has('KeyS') || s.keys.has('ArrowDown')) moveF -= 1
     if (s.keys.has('KeyD') || s.keys.has('ArrowRight')) moveR += 1
     if (s.keys.has('KeyA') || s.keys.has('ArrowLeft')) moveR -= 1
 
     const sprint = s.keys.has('ShiftLeft') || s.keys.has('ShiftRight')
-    const maxSpeed = sprint ? 7.2 : 4.0
+    const speedMult = st.moveSpeed || 1
+    const maxSpeed = (sprint ? 7.2 : 4.0) * speedMult
+
+    if (mode === 'free') {
+      // Free-flying 3D camera
+      const flySpeed = (sprint ? 14 : 7) * speedMult
+      const sinY = Math.sin(s.yaw)
+      const cosY = Math.cos(s.yaw)
+      const dx = (-sinY * moveF + cosY * moveR) * flySpeed
+      const dz = (-cosY * moveF - sinY * moveR) * flySpeed
+      let dy = 0
+      if (s.keys.has('Space') || s.keys.has('KeyE')) dy += flySpeed * 0.7
+      if (s.keys.has('KeyQ')) dy -= flySpeed * 0.7
+      s.freePos.x = THREE.MathUtils.clamp(s.freePos.x + dx * dt, -85, 85)
+      s.freePos.z = THREE.MathUtils.clamp(s.freePos.z + dz * dt, -110, 60)
+      s.freePos.y = Math.max(heightAt(s.freePos.x, s.freePos.z) + 0.35, Math.min(45, s.freePos.y + dy * dt))
+      pl.speed = 0
+      s.pos.copy(s.freePos)
+      const cosP = Math.cos(s.pitch)
+      const sinP = Math.sin(s.pitch)
+      s.look.set(
+        s.freePos.x - Math.sin(s.yaw) * cosP * 8,
+        s.freePos.y - sinP * 8,
+        s.freePos.z - Math.cos(s.yaw) * cosP * 8
+      )
+      if (s.f > 0) {
+        s.pos.lerp(s.focusPos, s.f)
+        s.look.lerp(s.focusLook, s.f)
+      }
+      camera.position.copy(s.pos)
+      camera.lookAt(s.look)
+      return
+    }
 
     let vx = 0
     let vz = 0
@@ -398,7 +471,7 @@ export default function CameraDirector() {
     }
 
     // Detect flower touched by the player character (throttled to ~10 Hz)
-    if (t - s.touchCheckT > 0.1) {
+    if (st.autoFlowerInfo && t - s.touchCheckT > 0.1) {
       s.touchCheckT = t
       let best = null
       let bestD2 = 0.78 * 0.78
@@ -421,19 +494,35 @@ export default function CameraDirector() {
       }
     }
 
-    // 3rd-person orbit target (upper torso / shoulders)
+    // Camera target & pose based on active camera mode ('third' | 'first' | 'birdseye')
     const targetX = pl.x
-    const targetY = pl.y + 1.15
+    const targetY = mode === 'first' ? pl.y + 1.38 : pl.y + 1.15
     const targetZ = pl.z
 
     const cosP = Math.cos(s.pitch)
     const sinP = Math.sin(s.pitch)
-    const camX = targetX + Math.sin(s.yaw) * cosP * s.dist
-    const camZ = targetZ + Math.cos(s.yaw) * cosP * s.dist
-    const minCamY = heightAt(camX, camZ) + 0.35
-    const camY = Math.max(minCamY, targetY + sinP * s.dist)
+    let camX = targetX
+    let camY = targetY
+    let camZ = targetZ
+    let lookX = targetX
+    let lookY = targetY
+    let lookZ = targetZ
 
-    // Intro blend from wide sky view to 3rd-person camera
+    if (mode === 'first') {
+      camX = targetX
+      camY = targetY
+      camZ = targetZ
+      lookX = targetX - Math.sin(s.yaw) * cosP * 8
+      lookY = targetY - sinP * 8
+      lookZ = targetZ - Math.cos(s.yaw) * cosP * 8
+    } else {
+      camX = targetX + Math.sin(s.yaw) * cosP * s.dist
+      camZ = targetZ + Math.cos(s.yaw) * cosP * s.dist
+      const minCamY = heightAt(camX, camZ) + 0.35
+      camY = Math.max(minCamY, targetY + sinP * s.dist)
+    }
+
+    // Intro blend from wide sky view to active camera
     const e = s.intro
     s.pos.set(
       THREE.MathUtils.lerp(pl.x + 3.5, camX, e),
@@ -441,9 +530,9 @@ export default function CameraDirector() {
       THREE.MathUtils.lerp(pl.z + 15.0, camZ, e)
     )
     s.look.set(
-      THREE.MathUtils.lerp(pl.x, targetX, e),
-      THREE.MathUtils.lerp(pl.y + 0.8, targetY, e),
-      THREE.MathUtils.lerp(pl.z - 6.0, targetZ, e)
+      THREE.MathUtils.lerp(pl.x, lookX, e),
+      THREE.MathUtils.lerp(pl.y + 0.8, lookY, e),
+      THREE.MathUtils.lerp(pl.z - 6.0, lookZ, e)
     )
 
     // Flower inspection override
